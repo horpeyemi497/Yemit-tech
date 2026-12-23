@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Yemitt Tech Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="logo-icon"><i class="fas fa-shield-alt"></i></span>
+                    <h1>Yemitt Tech</h1>
+                </div>
+                <p class="login-subtitle">Admin Dashboard</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" name="email" required placeholder="admin@yemitt.tech">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                        <button type="button" class="toggle-password" aria-label="Toggle password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div id="login-error" class="error-message"></div>
+                <button type="submit" class="btn-login" id="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader"><i class="fas fa-spinner fa-spin"></i></span>
+                </button>
+            </form>
+            <div class="login-footer">
+                <a href="../index.html" class="back-to-site"><i class="fas fa-arrow-left"></i> Back to Website</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo">
+                    <span class="logo-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span class="logo-text">Yemitt Tech</span>
+                </a>
+                <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#" class="nav-link active" data-page="overview"><i class="fas fa-chart-pie"></i><span>Overview</span></a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-page="projects"><i class="fas fa-folder-open"></i><span>Projects</span></a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-page="skills"><i class="fas fa-code"></i><span>Skills</span></a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-page="reviews"><i class="fas fa-star"></i><span>Reviews</span><span class="badge" id="reviews-badge">0</span></a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-page="messages"><i class="fas fa-envelope"></i><span>Messages</span><span class="badge" id="messages-badge">0</span></a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" data-page="settings"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="view-site"><i class="fas fa-external-link-alt"></i><span>View Website</span></a>
+                <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+                <h2 class="page-title">Dashboard</h2>
+                <div class="user-menu"><span class="user-name" id="user-name"></span></div>
+            </header>
+
+            <!-- Overview Page -->
+            <section id="page-overview" class="page active">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Dashboard Overview</h2>
+                        <p class="page-subtitle" id="overview-subtitle">Welcome back! Here's what's happening with your site.</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-projects">0</h3>
+                            <p class="stat-label">Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-code"></i></div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-skills">0</h3>
+                            <p class="stat-label">Active Skills</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-messages">0</h3>
+                            <p class="stat-label">Unread Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-reviews">0</h3>
+                            <p class="stat-label">Pending Reviews</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h3 class="chart-title"><i class="fas fa-envelope-open-text"></i> Recent Messages</h3>
+                        <div id="recent-messages" class="recent-list"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="chart-title"><i class="fas fa-star-half-alt"></i> Pending Reviews</h3>
+                        <div id="recent-reviews" class="recent-list"></div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Projects Page -->
+            <section id="page-projects" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Projects</h2>
+                        <p class="page-subtitle">Manage your portfolio projects</p>
+                    </div>
+                    <button class="btn btn-primary" id="add-project-btn">
+                        <i class="fas fa-plus"></i> Add Project
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="projects-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Tags</th>
+                                <th>Status</th>
+                                <th>Order</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Skills Page -->
+            <section id="page-skills" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Skills</h2>
+                        <p class="page-subtitle">Manage your technical skills</p>
+                    </div>
+                    <button class="btn btn-primary" id="add-skill-btn">
+                        <i class="fas fa-plus"></i> Add Skill
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="skills-table">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Proficiency</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="skills-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reviews Page -->
+            <section id="page-reviews" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Reviews</h2>
+                        <p class="page-subtitle">Manage client reviews</p>
+                    </div>
+                </div>
+                <div class="filter-tabs" id="reviews-tabs">
+                    <button class="filter-tab active" data-filter="pending">Pending <span id="filter-pending">0</span></button>
+                    <button class="filter-tab" data-filter="approved">Approved</button>
+                    <button class="filter-tab" data-filter="all">All</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="reviews-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviews-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Messages Page -->
+            <section id="page-messages" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Messages</h2>
+                        <p class="page-subtitle">View and manage contact messages</p>
+                    </div>
+                </div>
+                <div class="filter-tabs" id="messages-tabs">
+                    <button class="filter-tab active" data-filter="unread">Unread <span id="filter-unread">0</span></button>
+                    <button class="filter-tab" data-filter="read">Read</button>
+                    <button class="filter-tab" data-filter="all">All</button>
+                </div>
+                <div class="messages-list" id="messages-list"></div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Site Settings</h2>
+                        <p class="page-subtitle">Manage your website configuration</p>
+                    </div>
+                </div>
+                <div class="settings-sections">
+                    <div class="settings-card">
+                        <h3 class="settings-title"><i class="fas fa-globe"></i> General Settings</h3>
+                        <form id="settings-general-form" class="settings-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="setting-site_name">Site Name</label>
+                                    <input type="text" id="setting-site_name" name="site_name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setting-site_email">Contact Email</label>
+                                    <input type="email" id="setting-site_email" name="site_email">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="setting-site_phone">Phone Number</label>
+                                    <input type="text" id="setting-site_phone" name="site_phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setting-site_location">Location</label>
+                                    <input type="text" id="setting-site_location" name="site_location">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3 class="settings-title"><i class="fas fa-bullhorn"></i> Hero Section</h3>
+                        <form id="settings-hero-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="setting-hero_title">Hero Title</label>
+                                <input type="text" id="setting-hero_title" name="hero_title">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-hero_description">Hero Description</label>
+                                <textarea id="setting-hero_description" name="hero_description" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3 class="settings-title"><i class="fab fa-whatsapp"></i> WhatsApp Settings</h3>
+                        <form id="settings-social-form" class="settings-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="setting-whatsapp_number">WhatsApp Number</label>
+                                    <input type="text" id="setting-whatsapp_number" name="whatsapp_number" placeholder="2349067470700">
+                                </div>
+                                <div class="form-group">
+                                    <label for="setting-whatsapp_message">Default Message</label>
+                                    <input type="text" id="setting-whatsapp_message" name="whatsapp_message">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
